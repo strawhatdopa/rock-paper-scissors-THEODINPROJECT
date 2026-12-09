@@ -18,11 +18,16 @@ function getHumanChoice() {
   return choice
 }
 
+let humanScore = 0
+let computerScore = 0
+let roundCounter = 0
 
-function playGame() {
 
-  let humanScore = 0
-  let computerScore = 0
+function playGame(event) {
+
+  const hS = event.target.id;
+  const cS = computerChoice();
+  roundCounter++;
 
 function playRound(hS, cS) {
 
@@ -31,17 +36,42 @@ function playRound(hS, cS) {
     (hS == "Scissors" && cS == "Paper") ||
     (hS == "Paper" && cS == "Rock")
   ) {
-    console.log("You won! " + hS + " beats " + cS)
     humanScore++;
+    return `You won! You picked ${hS} and computer picked ${cS}`;
   } else if (hS == cS) {
-    console.log("It's a tie! You both picked " + hS)
+    return `It's a tie! You both picked ${hS}`;
   } else {
-    console.log("You lost! " + cS + " beats " + hS)
     computerScore++;
+    return `You lost! ${cS} beats ${hS}`;
   }
 
 
 }
+
+const resultText = playRound(hS, cS);
+
+if (humanScore === 5) {
+  humanScore = 0;
+  computerScore = 0;
+  roundCounter = 0;
+  result.textContent = "You won the match!"
+  round.textContent = `Round: ${roundCounter}`;
+} else if (computerScore === 5) {
+  humanScore = 0;
+  computerScore = 0;
+  roundCounter = 0;
+  result.textContent = "You lost the match!"
+  round.textContent = `Round: ${roundCounter}`;
+} else {
+  result.textContent = resultText;
+  round.textContent = `Round: ${roundCounter}`;
+}
+
+score.textContent = `Your score: ${humanScore} || Computer Score: ${computerScore}`;
+
+
+
+/*
 
   for (let i = 0; i < 5; i++) {
     console.log("Round " + (i + 1));
@@ -51,6 +81,8 @@ function playRound(hS, cS) {
     console.log("Your score: " + humanScore + " Computer Score " + computerScore);
     console.log(" ");
   }
+
+
   
   if (humanScore > computerScore) {
     return "You win!"
@@ -60,8 +92,20 @@ function playRound(hS, cS) {
     return "It's a draw!"
   }
 
+*/
+
 }
 
 
+const rock = document.querySelector("#Rock");
+const paper = document.querySelector("#Paper");
+const scissors = document.querySelector("#Scissors");
+const buttonParent = document.querySelector("#buttonParent");
+const result = document.querySelector("#results");
+const score = document.querySelector("#scoreCounter");
+const round = document.querySelector("#roundCounter");
 
-console.log(playGame())
+buttonParent.addEventListener("click", playGame);
+
+
+

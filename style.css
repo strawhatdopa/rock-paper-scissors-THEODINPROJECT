@@ -1,0 +1,19 @@
+body {
+    background-color: #22396F;
+    display: flex;
+    flex-direction: column;
+}
+
+.roundCounter {
+    flex: 1;
+}
+
+.scoreCounter {
+
+}
+
+.buttonParent {
+    
+}
+
+
