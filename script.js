@@ -29,6 +29,8 @@ function playGame(event) {
   const cS = computerChoice();
   roundCounter++;
 
+  if(!event.target.matches("button")) return;
+
 function playRound(hS, cS) {
 
   if (

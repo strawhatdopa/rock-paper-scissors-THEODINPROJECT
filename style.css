@@ -2,18 +2,57 @@ body {
     background-color: #22396F;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    color: #FCF1D0;
+    min-height: 100vh;
+    margin: 0;
 }
 
-.roundCounter {
-    flex: 1;
+
+#upperParent {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    flex: auto;
+    gap: 20px;
+    font-size: 40px;
 }
 
-.scoreCounter {
-
+#buttonParent {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    gap: 15px;
+    flex: 0 0 auto;
+    width: auto;
 }
 
-.buttonParent {
-    
+#Rock {
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 25px;
 }
+
+#Paper {
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 25px;
+}
+
+#Scissors {
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 25px;
+}
+
+#results {
+    display: flex;
+    justify-content: center;
+    flex: auto;
+    font-size: 40px;
+}
+
+
 
 
